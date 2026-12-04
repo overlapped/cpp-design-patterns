@@ -44,11 +44,12 @@ cpp-design-patterns/
 │       ├── <pattern>.hpp
 │       ├── example.cpp
 │       └── test.cpp
-├── cpp20/                      # те же паттерны на C++20 + jthread_stop_token, atomic_ref, policy_based_design
-├── cpp23/                      # Result (std::expected), deducing this, generator, expression_templates
-├── idioms/                     # RAII, Rule of Five, NVI, PImpl, Type Erasure, ...
-├── arch/                       # State Machine, Memory Pool, Thread Pool, Circuit Breaker, Event Bus, ...
-├── principles/                 # KISS, DRY, YAGNI, SOLID, CQS, Hollywood Principle, ...
+├── cpp20/                      # те же паттерны на C++20 + jthread_stop_token, atomic_ref, policy_based_design, custom_ranges
+├── cpp23/                      # Result (std::expected), deducing this, generator, expression_templates, formatter
+├── idioms/                     # RAII, Rule of Five, NVI, PImpl, Type Erasure, COW, ...
+├── arch/                       # State Machine, Memory Pool, Thread Pool, Circuit Breaker, Event Bus, Actor Model, ...
+├── principles/                 # KISS, DRY, YAGNI, SOLID, CQS, Hollywood Principle, Parse Don't Validate, ...
+├── benchmarks/                 # Google Benchmark: Visitor, Memory Pool, Expression Templates
 └── docs/
     └── notes.md                # длинные пояснения, вынесенные из README
 ```
@@ -102,6 +103,8 @@ cpp-design-patterns/
 | Attorney-Client / Passkey | Гранулярный контроль доступа без `friend` |
 | EBO / `[[no_unique_address]]` | Экономия памяти на пустых компараторах/аллокаторах |
 | Hidden Friends | `friend` внутри класса для ADL и ускорения компиляции |
+| Type Erasure | `std::function`/`std::any` под капотом: Concept + Model, value-семантика |
+| COW | Copy-on-Write через `std::shared_ptr`: дешёвое копирование, detach при записи |
 
 ## 📐 Принципы проектирования (`principles/`)
 
@@ -114,6 +117,7 @@ cpp-design-patterns/
 - **Hollywood Principle** — «не звоните нам, мы позвоним вам»
 - **CQS** — Command-Query Separation
 - **Tell, Don't Ask** — логика там, где данные
+- **Parse, Don't Validate** — строгие типы на границе, без проверок внутри
 
 ## 🏗️ Архитектурные паттерны (`arch/`)
 
@@ -131,16 +135,33 @@ cpp-design-patterns/
 - **Object Pool** — пул готовых объектов (например, соединений) с `acquire`/`release`.
 - **DI Container** — runtime-реестр фабрик, разрешение зависимостей по типу.
 - **Event Bus / Signal-Slot** — централизованная шина с RAII-хэндлом для отписки.
+- **Actor Model** — изолированные акторы с очередями сообщений, асинхронное взаимодействие.
 
 ## ⚙️ C++20 / C++23
 
 - **`std::jthread` + `std::stop_token`** (`cpp20/`) — кооперативная остановка, интеграция с `condition_variable_any`.
 - **`std::atomic_ref`** (`cpp20/`) — атомарный доступ к неатомарной переменной.
 - **Policy-Based Design** (`cpp20/`) — поведение через шаблонные политики + `concepts`.
+- **Custom Ranges / Views** (`cpp20/`) — свой ленивый адаптер на базе `std::ranges::view_interface`.
 - **Result** (`cpp23/`) — `std::expected` и монадические операции.
-- **deducing this** (`cpp23/`) — эволюция CRTP без шаблонного базового класса.
+- **deducing this** (`cpp23/`) — эволюция CRTP без шаблонного базового класса (пропускается на Clang < 19).
 - **Generator** (`cpp23/`) — `std::generator` на корутинах, `co_yield`, рекурсивные генераторы.
 - **Expression Templates** (`cpp23/`) — ленивые вычисления над векторами без временных объектов.
+- **std::formatter** (`cpp23/`) — специализация для пользовательских типов, `std::format`/`std::print`.
+
+## 📊 Бенчмарки (`benchmarks/`)
+
+Google Benchmark для 2–3 примеров, где видна разница между подходами. Бенчмарки **не** входят в `ctest` — запускаются вручную.
+
+- **Visitor** — виртуальные функции vs `std::variant` + `std::visit`.
+- **Memory Pool** — пул vs `new`/`delete` на мелких объектах.
+- **Expression Templates** — ET vs наивное сложение векторов.
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_BENCHMARKS=ON
+cmake --build build --target bench_visitor bench_memory_pool bench_expression_templates -j"$(nproc)"
+./build/benchmarks/bench_visitor
+```
 
 ## 🛠️ Требования
 
@@ -200,11 +221,12 @@ ctest --preset ci-tsan --output-on-failure
 | Что | Значение |
 |---|---|
 | Паттернов GoF | 23/23 |
-| Идиом | 15 |
-| Принципов | 13 |
-| Архитектурных паттернов | 14 |
-| C++20/23 фич | 7 |
-| Тестов | 250+ |
+| Идиом | 17 |
+| Принципов | 14 |
+| Архитектурных паттернов | 15 |
+| C++20/23 фич | 9 |
+| Бенчмарков | 3 |
+| Тестов | 270+ |
 | Стандарты | C++11, C++20, C++23 |
 | CI | GCC 14 (Release, ASan+UBSan, TSan), Clang 18 (ASan+UBSan) |
 
