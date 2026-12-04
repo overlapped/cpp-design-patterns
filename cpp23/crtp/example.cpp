@@ -6,6 +6,9 @@ int main() {
     Name n{"Alice"};
     Point p{3, 4};
 
+    std::cout << "n.describe() = " << n.describe() << "\n";
+    std::cout << "p.describe() = " << p.describe() << "\n";
+
     // Оба вызывают базовый print/describe, но с разными self
     n.print();
     p.print();
