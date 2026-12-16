@@ -1,0 +1,26 @@
+# .clang-tidy
+# bugprone-* — ищет реальные баги (например, bugprone-use-after-move).
+# modernize-* — предлагает C++11/14/17/20 идиомы (modernize-use-nullptr, modernize-use-auto).
+# performance-* — ищет лишние копирования, std::move, std::string по значению.
+# Исключения: use-trailing-return-type (вкусовщина), avoid-c-arrays (в репозитории есть Buffer с int* намеренно), easily-swappable-parameters (шумно), narrowing-conversions (может ругаться на учебные примеры).
+Checks: >
+  -*,
+  bugprone-*,
+  modernize-*,
+  performance-*,
+  -modernize-use-trailing-return-type,
+  -modernize-avoid-c-arrays,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions
+
+WarningsAsErrors: ''
+HeaderFilterRegex: '^(cpp11|cpp20|cpp23|idioms|arch|principles)/.*'
+FormatStyle: file
+
+CheckOptions:
+  - key: readability-identifier-naming.ClassCase
+    value: CamelCase
+  - key: readability-identifier-naming.FunctionCase
+    value: camelBack
+  - key: readability-identifier-naming.VariableCase
+    value: lower_case
