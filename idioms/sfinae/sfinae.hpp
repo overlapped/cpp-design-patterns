@@ -35,16 +35,16 @@
 // Вторая перегрузка не участвует в SFINAE-ошибке: она подходит всегда.
 // ---------------------------------------------------------------------------
 
-template<typename T>
+template <typename T>
 class has_foo {
     // Первая перегрузка: только если T::foo() существует.
     // Если T::foo() не существует — подстановка невалидна,
     // перегрузка «выбрасывается», и компилятор берёт вторую.
-    template<typename U>
+    template <typename U>
     static auto detect(int) -> decltype(std::declval<U>().foo(), char{});
 
     // Вторая перегрузка: подходит всегда.
-    template<typename U>
+    template <typename U>
     static char (&detect(...))[2];
 
 public:
@@ -59,16 +59,14 @@ public:
 // отбрасывается. Так мы получаем «функцию, которая есть только для int».
 // ---------------------------------------------------------------------------
 
-template<typename T>
-typename std::enable_if<std::is_integral<T>::value, T>::type
-twice(T x) {
-    return x * 2;   // только для целочисленных
+template <typename T>
+typename std::enable_if<std::is_integral<T>::value, T>::type twice(T x) {
+    return x * 2;  // только для целочисленных
 }
 
-template<typename T>
-typename std::enable_if<std::is_floating_point<T>::value, T>::type
-twice(T x) {
-    return x + x;   // только для плавающих
+template <typename T>
+typename std::enable_if<std::is_floating_point<T>::value, T>::type twice(T x) {
+    return x + x;  // только для плавающих
 }
 
 // ---------------------------------------------------------------------------
@@ -85,14 +83,12 @@ twice(T x) {
 // отдельная идиома tag_dispatching, но здесь тот же принцип в SFINAE-стиле).
 // ---------------------------------------------------------------------------
 
-template<typename T>
-typename std::enable_if<std::is_pointer<T>::value, bool>::type
-is_null(T p) {
+template <typename T>
+typename std::enable_if<std::is_pointer<T>::value, bool>::type is_null(T p) {
     return p == nullptr;
 }
 
-template<typename T>
-typename std::enable_if<!std::is_pointer<T>::value, bool>::type
-is_null(const T&) {
+template <typename T>
+typename std::enable_if<!std::is_pointer<T>::value, bool>::type is_null(const T&) {
     return false;
 }

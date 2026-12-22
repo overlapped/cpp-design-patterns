@@ -1,15 +1,15 @@
 #pragma once
-#include <functional>
-#include <memory>
-#include <queue>
-#include <mutex>
-#include <condition_variable>
-#include <thread>
-#include <unordered_map>
-#include <string>
 #include <any>
 #include <atomic>
+#include <condition_variable>
+#include <functional>
+#include <memory>
+#include <mutex>
+#include <queue>
 #include <stdexcept>
+#include <string>
+#include <thread>
+#include <unordered_map>
 
 // Actor Model: акторы — изолированные объекты с очередью сообщений.
 // Они не разделяют состояние, общаются только асинхронными
@@ -83,9 +83,7 @@ private:
 
 class ActorSystem {
 public:
-    void registerActor(std::shared_ptr<Actor> actor) {
-        actors_[actor->name()] = std::move(actor);
-    }
+    void registerActor(std::shared_ptr<Actor> actor) { actors_[actor->name()] = std::move(actor); }
 
     void startAll() {
         for (auto& [_, actor] : actors_) actor->start();

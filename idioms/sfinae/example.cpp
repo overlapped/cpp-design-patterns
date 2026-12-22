@@ -1,7 +1,7 @@
-#include "sfinae.hpp"
 #include <cassert>
 #include <iostream>
 #include <string>
+#include "sfinae.hpp"
 
 struct WithFoo {
     void foo() {}

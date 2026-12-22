@@ -1,6 +1,5 @@
 #!/bin/bash
 
-#!/bin/bash
 set -euo pipefail
 
 PRESET="${1:-release}"

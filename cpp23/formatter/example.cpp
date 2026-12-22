@@ -1,8 +1,8 @@
-#include "formatter.hpp"
 #include <cassert>
-#include <iostream>
 #include <format>
+#include <iostream>
 #include <print>
+#include "formatter.hpp"
 
 int main() {
     // 1. Point: базовый формат

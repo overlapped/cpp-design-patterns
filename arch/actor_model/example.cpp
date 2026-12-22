@@ -1,6 +1,6 @@
-#include "actor_model.hpp"
 #include <cassert>
 #include <iostream>
+#include "actor_model.hpp"
 
 int main() {
     ActorSystem system;

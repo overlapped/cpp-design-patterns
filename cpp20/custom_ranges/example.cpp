@@ -1,8 +1,8 @@
-#include "custom_ranges.hpp"
 #include <cassert>
 #include <iostream>
-#include <vector>
 #include <ranges>
+#include <vector>
+#include "custom_ranges.hpp"
 
 int main() {
     std::vector<int> v{0, 1, 2, 3, 4, 5, 6, 7, 8, 9};

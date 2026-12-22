@@ -1,6 +1,6 @@
-#include "cow.hpp"
 #include <cassert>
 #include <iostream>
+#include "cow.hpp"
 
 int main() {
     CowString a("hello");

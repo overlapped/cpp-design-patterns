@@ -9,7 +9,7 @@
 // Реализация: объект хранит callable и флаг «активен». Деструктор
 // вызывает callable, если флаг не сброшен через dismiss().
 
-template<typename F>
+template <typename F>
 class ScopeGuard {
 public:
     explicit ScopeGuard(F f) : f_(std::move(f)) {}
@@ -25,8 +25,7 @@ public:
     ScopeGuard(const ScopeGuard&) = delete;
     ScopeGuard& operator=(const ScopeGuard&) = delete;
 
-    ScopeGuard(ScopeGuard&& other) noexcept
-        : f_(std::move(other.f_)), active_(other.active_) {
+    ScopeGuard(ScopeGuard&& other) noexcept : f_(std::move(other.f_)), active_(other.active_) {
         other.active_ = false;
     }
     ScopeGuard& operator=(ScopeGuard&&) = delete;
@@ -38,7 +37,7 @@ private:
 
 // Фабрика — чтобы не писать тип F руками (CTAD в C++17, но
 // работает и в C++11 с шаблонной функцией)
-template<typename F>
+template <typename F>
 ScopeGuard<F> make_scope_guard(F f) {
     return ScopeGuard<F>(std::move(f));
 }
@@ -47,5 +46,4 @@ ScopeGuard<F> make_scope_guard(F f) {
 // Двойной уровень вложенности нужен, чтобы __LINE__ развернулся.
 #define SCOPE_GUARD_CONCAT2(a, b) a##b
 #define SCOPE_GUARD_CONCAT(a, b) SCOPE_GUARD_CONCAT2(a, b)
-#define SCOPE_GUARD(f) \
-    auto SCOPE_GUARD_CONCAT(scope_guard_, __LINE__) = make_scope_guard(f)
+#define SCOPE_GUARD(f) auto SCOPE_GUARD_CONCAT(scope_guard_, __LINE__) = make_scope_guard(f)

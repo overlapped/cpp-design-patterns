@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
-#include "actor_model.hpp"
 #include <chrono>
+#include "actor_model.hpp"
 
 using namespace std::chrono_literals;
 

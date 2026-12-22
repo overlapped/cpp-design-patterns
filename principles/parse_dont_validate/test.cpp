@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
-#include "parse_dont_validate.hpp"
 #include <stdexcept>
+#include "parse_dont_validate.hpp"
 
 TEST(ParseDontValidateTest, BadVersionValidatesEverywhere) {
     EXPECT_NO_THROW(bad::sendEmail("alice@example.com"));

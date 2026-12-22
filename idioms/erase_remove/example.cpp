@@ -1,13 +1,13 @@
-#include "erase_remove.hpp"
 #include <cassert>
 #include <iostream>
+#include "erase_remove.hpp"
 
 int main() {
     std::vector<int> v{1, 2, 3, 2, 4, 2, 5};
 
     // Плохо: std::remove не удаляет, размер не меняется
     auto it = std::remove(v.begin(), v.end(), 2);
-    assert(v.size() == 7);            // размер прежний!
+    assert(v.size() == 7);                      // размер прежний!
     assert(std::distance(v.begin(), it) == 4);  // «логический» размер
     // В хвосте — мусор: {1,3,4,5,?,?,?}
 

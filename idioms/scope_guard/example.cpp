@@ -1,6 +1,6 @@
-#include "scope_guard.hpp"
 #include <cassert>
 #include <iostream>
+#include "scope_guard.hpp"
 
 int main() {
     int flag = 0;

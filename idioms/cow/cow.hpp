@@ -1,8 +1,8 @@
 #pragma once
+#include <cstddef>
 #include <memory>
 #include <string>
 #include <vector>
-#include <cstddef>
 
 // COW (Copy-on-Write): данные разделяются между копиями через
 // shared_ptr, но при записи копия делает свою копию (detach).
@@ -16,8 +16,7 @@
 class CowString {
 public:
     CowString() : data_(std::make_shared<std::string>()) {}
-    explicit CowString(std::string s)
-        : data_(std::make_shared<std::string>(std::move(s))) {}
+    explicit CowString(std::string s) : data_(std::make_shared<std::string>(std::move(s))) {}
 
     // Копирование дешёвое: shared_ptr инкрементит refcount
     CowString(const CowString&) = default;

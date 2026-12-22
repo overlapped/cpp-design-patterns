@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
-#include "erase_remove.hpp"
 #include <vector>
+#include "erase_remove.hpp"
 
 TEST(EraseRemoveTest, RemoveValue) {
     std::vector<int> v{1, 2, 3, 2, 4};

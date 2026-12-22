@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
-#include "formatter.hpp"
 #include <format>
+#include "formatter.hpp"
 
 TEST(FormatterTest, PointBasic) {
     Point p{1.5, 2.5};
@@ -27,8 +27,7 @@ TEST(FormatterTest, User) {
 TEST(FormatterTest, MultipleArgs) {
     Point p{1.0, 2.0};
     User u{"Carol", 40};
-    EXPECT_EQ(std::format("{} + {}", p, u),
-              "(1, 2) + User{name=Carol, age=40}");
+    EXPECT_EQ(std::format("{} + {}", p, u), "(1, 2) + User{name=Carol, age=40}");
 }
 
 TEST(FormatterTest, FormatTo) {

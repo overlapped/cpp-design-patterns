@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
-#include "scope_guard.hpp"
 #include <stdexcept>
+#include "scope_guard.hpp"
 
 TEST(ScopeGuardTest, RunsOnScopeExit) {
     int n = 0;
@@ -16,7 +16,8 @@ TEST(ScopeGuardTest, RunsOnException) {
     try {
         auto g = make_scope_guard([&] { ++n; });
         throw std::runtime_error("boom");
-    } catch (...) {}
+    } catch (...) {
+    }
     EXPECT_EQ(n, 1);
 }
 
@@ -33,9 +34,9 @@ TEST(ScopeGuardTest, MoveTransfersResponsibility) {
     int n = 0;
     {
         auto g1 = make_scope_guard([&] { ++n; });
-        auto g2 = std::move(g1);   // g1 больше не активен
+        auto g2 = std::move(g1);  // g1 больше не активен
     }
-    EXPECT_EQ(n, 1);   // сработал только g2
+    EXPECT_EQ(n, 1);  // сработал только g2
 }
 
 TEST(ScopeGuardTest, MacroCreatesGuard) {

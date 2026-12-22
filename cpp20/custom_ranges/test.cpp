@@ -1,8 +1,8 @@
 #include <gtest/gtest.h>
-#include "custom_ranges.hpp"
-#include <vector>
-#include <ranges>
 #include <concepts>
+#include <ranges>
+#include <vector>
+#include "custom_ranges.hpp"
 
 TEST(CustomRangesTest, StrideBasic) {
     std::vector<int> v{0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
@@ -46,7 +46,7 @@ TEST(CustomRangesTest, StrideEmpty) {
 TEST(CustomRangesTest, StrideIsLazy) {
     std::vector<int> v{0, 1, 2, 3, 4};
     auto view = custom::stride(v, 2);
-    v[0] = 100;   // view не копирует данные
+    v[0] = 100;  // view не копирует данные
     std::vector<int> result;
     for (int x : view) result.push_back(x);
     EXPECT_EQ(result[0], 100);

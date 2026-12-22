@@ -1,8 +1,10 @@
 #include <gtest/gtest.h>
-#include "sfinae.hpp"
 #include <string>
+#include "sfinae.hpp"
 
-struct WithFoo { void foo() {} };
+struct WithFoo {
+    void foo() {}
+};
 struct WithoutFoo {};
 
 TEST(SfinaeTest, HasFooDetection) {

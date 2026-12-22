@@ -10,12 +10,12 @@
 //
 // Здесь — обёртки, чтобы не забывать про erase.
 
-template<typename T, typename Alloc>
+template <typename T, typename Alloc>
 void erase_value(std::vector<T, Alloc>& v, const T& value) {
     v.erase(std::remove(v.begin(), v.end(), value), v.end());
 }
 
-template<typename Container, typename Pred>
+template <typename Container, typename Pred>
 void erase_if(Container& c, Pred pred) {
     c.erase(std::remove_if(c.begin(), c.end(), pred), c.end());
 }
